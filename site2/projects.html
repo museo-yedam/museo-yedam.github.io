@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects / 무쇠-김예담 포트폴리오</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@300..600&family=Instrument+Serif:ital@1&display=swap">
+<link rel="icon" href="favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="무쇠 MUSEO · 김예담 포트폴리오">
+<meta property="og:description" content="AI로 속도를 더한, 기획부터 편집까지 끝까지 책임지는 김예담의 포트폴리오입니다.">
+<meta property="og:image" content="og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css?v=36">
+</head>
+<body data-page="projects">
+  <main class="wrap">
+    <section class="page-top">
+      <p class="label rv">Projects</p>
+      <h1 class="page-title rv" style="margin-top:14px">All Projects <em id="count"></em></h1>
+    </section>
+
+    <section class="index" aria-label="프로젝트 목록" id="list"></section>
+  </main>
+
+<script src="data.js?v=4"></script>
+<script src="site.js?v=14"></script>
+<script>
+(() => {
+  const { S, projectIndex } = MUSEO;
+  document.getElementById("count").textContent = `(${S.projects.length})`;
+  projectIndex(document.getElementById("list"));
+})();
+</script>
+</body>
+</html>

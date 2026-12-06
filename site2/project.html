@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무쇠-김예담 포트폴리오</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@300..600&family=Instrument+Serif:ital@1&display=swap">
+<link rel="icon" href="favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="무쇠 MUSEO · 김예담 포트폴리오">
+<meta property="og:description" content="AI로 속도를 더한, 기획부터 편집까지 끝까지 책임지는 김예담의 포트폴리오입니다.">
+<meta property="og:image" content="og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css?v=36">
+<script src="data.js?v=4"></script>
+<script src="themes.js?v=3"></script>
+</head>
+<body data-page="project">
+  <main class="wrap page-top" id="detail"></main>
+
+<script src="site.js?v=14"></script>
+<script>
+(() => {
+  const { S, isV } = MUSEO;
+  const list = S.projects, n = list.length;
+  let i = parseInt(new URLSearchParams(location.search).get("i"), 10);
+  if (!(i >= 0 && i < n)) i = 0;                      // 이상한 번호면 첫 프로젝트
+  const p = list[i];
+  document.title = `${p.title} / 무쇠-김예담 포트폴리오`;
+
+  const li = arr => `<ul>${arr.map(t => `<li>${t}</li>`).join("")}</ul>`;
+  const vertical = p.wideVideo ? false : (p.vertical || isV(p));
+
+  // 갤러리: 큰 것 → 둘 → 큰 것 (square 는 첫 장만 넓게)
+  const imgs = (p.images && p.images.length) ? p.images : null;
+  let gallery = "";
+  if (imgs) {
+    gallery = `<div class="gallery${p.vertical ? " v" : ""}">${imgs.map((src, k) => {
+      const wide = p.vertical ? false : p.layout === "square" ? k === 0 : k % 3 === 0;
+      return `<div class="rv sharp${wide ? " wide" : ""}"><img src="${src}" alt="${p.title} 이미지 ${k + 1}" loading="lazy"></div>`;
+    }).join("")}</div>`;
+  }
+
+  const prev = list[(i - 1 + n) % n], next = list[(i + 1) % n];
+  // 역할은 맨 위 Role 한 곳에만: 'My Role' 목록이 있으면 그 목록을, 없으면 role 한 줄을 씀. 링크도 맨 위로
+  const roleList = p.toolsLabel === "My Role" && p.tools ? p.tools : null;
+  const extraTools = roleList ? null : p.tools;
+  const links = p.links || [];
+  const runLine = arr => `<dd class="role-line"><span class="rl-in"><span>${arr.join("  ·  ")}</span></span></dd>`;   // 한 줄 (길면 옆으로 흐름)
+
+  document.getElementById("detail").innerHTML = `
+    <header class="grid d-head">
+      <p class="label rv">${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</p>
+      <h1 class="rv">${p.title}</h1>
+    </header>
+    <dl class="meta">
+      <div class="rv"><dt>Client</dt><dd>${p.client}</dd></div>
+      <div class="rv"><dt>Year</dt><dd>${p.year}</dd></div>
+      <div class="rv"><dt>Category</dt><dd>${p.tag}</dd></div>
+      ${roleList || p.role ? `<div class="rv m-role${links.length ? "" : " solo"}"><dt>Role</dt>${runLine(roleList || [p.role])}</div>` : ""}
+      ${links.length ? `<div class="rv m-links"><dt>Links</dt><dd class="links">${links.map(l => `<a class="more" href="${l.href}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}</dd></div>` : ""}
+      ${extraTools ? `<div class="rv m-wide"><dt>${p.toolsLabel || "Tools"}</dt>${runLine(extraTools)}</div>` : ""}
+      ${p.tools2 ? `<div class="rv m-wide"><dt>Tools</dt>${runLine(p.tools2)}</div>` : ""}
+    </dl>
+
+    ${p.desc && p.desc.length ? `<div class="grid desc"><div class="t-large">${[].concat(p.desc).map(t => `<p class="rv">${t}</p>`).join("")}</div></div>` : ""}
+
+    ${p.video ? `<div class="d-video${vertical ? " v" : ""}"><div class="frame rv sharp"><div class="player${vertical ? " v" : ""}"><video src="${p.video}" playsinline preload="metadata"${p.image ? ` poster="${p.image}"` : ""} controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback></video></div></div></div>` : ""}
+
+    ${gallery}
+
+    <div class="d-end${p.slides && p.slides.length ? " has-slides" : ""}">
+    ${p.slides && p.slides.length ? `<section class="slides-wrap rv" aria-label="기획서">
+      <p class="label slides-label">Plan</p>
+      <div class="slides" tabindex="0">${p.slides.map((s, k) => `
+      <figure><div class="frame"><img src="${s.src}" alt="${s.cap || p.title}" decoding="async" draggable="false"></div>
+        ${s.cap ? `<figcaption><b>${String(k + 1).padStart(2, "0")}</b><span>${s.cap}</span></figcaption>` : ""}</figure>`).join("")}</div>
+      <div class="slides-ctrl"><span class="slides-hint">아래로 스크롤하면 옆으로 넘어가요</span>
+        <span class="slides-count">01 / ${String(p.slides.length).padStart(2, "0")}</span>
+        <button type="button" class="sl-prev" aria-label="이전 장">←</button><button type="button" class="sl-next" aria-label="다음 장">→</button></div>
+    </section>` : ""}
+
+    ${n > 1 ? `<nav class="d-nav" aria-label="다른 프로젝트">
+      <a href="project.html?i=${(i - 1 + n) % n}"><small>← Prev</small>${prev.title}</a>
+      <a href="project.html?i=${(i + 1) % n}"><small>Next →</small>${next.title}</a>
+    </nav>` : ""}
+    </div>`;
+
+  // Role · Tools · Process: 한 줄로. 칸보다 길면 음악 제목처럼 옆으로 천천히 흘러감
+  document.querySelectorAll(".role-line").forEach(dd => {
+    const inner = dd.querySelector(".rl-in");
+    const fit = () => {
+      dd.classList.remove("marq");
+      if (inner.children.length > 1) inner.lastElementChild.remove();
+      const one = inner.firstElementChild, w = one.scrollWidth;
+      if (w <= dd.clientWidth + 1 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      inner.append(one.cloneNode(true));
+      dd.style.setProperty("--rl-w", w + "px");
+      dd.style.setProperty("--rl-t", Math.max(8, (w + 64) / 38) + "s");   // 1초에 약 38px
+      dd.classList.add("marq");
+    };
+    fit();
+    if (document.fonts) document.fonts.ready.then(fit);
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fit, 150); });
+  });
+
+  // 기획서: 가로로 넘겨 보기
+  // - 노트북: 페이지 맨 밑에 닿은 뒤 더 스크롤하면 기획서가 오른쪽으로 넘어감 (위로 스크롤하면 되돌아옴)
+  //   트랙패드 옆으로 쓸기 · 캡션 밑 작은 화살표 · 마우스로 끌기도 됨
+  // - 휴대폰: 세로로 쭉 이어져서 따로 할 일 없음
+  const strip = document.querySelector(".slides");
+  if (strip) {
+    const wrap = strip.closest(".slides-wrap"), figs = [...strip.children];
+    const count = wrap.querySelector(".slides-count"), total = String(figs.length).padStart(2, "0");
+    const prevB = wrap.querySelector(".sl-prev"), nextB = wrap.querySelector(".sl-next");
+    const desk = () => innerWidth >= 768;
+    const maxX = () => Math.max(0, strip.scrollWidth - strip.clientWidth);
+    const posOf = k => Math.min(maxX(), figs[k].offsetLeft - figs[0].offsetLeft);
+    const cur = () => { const x = strip.scrollLeft + 8; let k = 0; figs.forEach((f, j) => { if (f.offsetLeft - figs[0].offsetLeft <= x) k = j; }); return k; };
+    const nearest = () => { const at = tx === null ? strip.scrollLeft : tx; let b = 0, bd = 1e9; figs.forEach((f, j) => { const d = Math.abs(posOf(j) - at); if (d < bd) { bd = d; b = j; } }); return b; };
+    // 한 장씩 넘기는 움직임: 빠르게 출발해서 천천히 멈춤 (멈추는 순간이 부드럽게)
+    let anim = null, tx = null;
+    const easeOut = t => 1 - Math.pow(1 - t, 3);
+    const step = now => {
+      if (!anim) return;
+      const t = Math.min(1, (now - anim.t0) / anim.dur);
+      strip.scrollLeft = anim.from + (anim.to - anim.from) * easeOut(t);
+      if (t < 1) requestAnimationFrame(step); else { anim = null; tx = null; }
+    };
+    const glideTo = x => {
+      x = Math.max(0, Math.min(maxX(), x)); tx = x;
+      const dist = Math.abs(x - strip.scrollLeft); if (dist < 1) { anim = null; tx = null; return; }
+      const start = !anim;
+      anim = { from: strip.scrollLeft, to: x, t0: performance.now(), dur: Math.min(560, 380 + dist * .05) };   // 빠르게 넘어가고 끝에서만 살짝 감속
+      if (start) requestAnimationFrame(step);
+    };
+    const go = k => glideTo(posOf(Math.max(0, Math.min(figs.length - 1, k))));
+    const sync = () => {
+      const end = strip.scrollLeft >= maxX() - 4, k = end ? figs.length - 1 : cur();
+      count.textContent = `${String(k + 1).padStart(2, "0")} / ${total}`;
+      prevB.disabled = strip.scrollLeft < 4; nextB.disabled = end;
+    };
+    prevB.addEventListener("click", () => go(nearest() - 1));
+    nextB.addEventListener("click", () => go(nearest() + 1));
+    strip.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(nearest() + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(nearest() - 1); } });
+    strip.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); sync();
+    strip.querySelectorAll("img").forEach(im => im.addEventListener("load", sync, { once: true }));
+
+    // 맨 밑에서 아래로 스크롤 → 한 번에 한 장씩 옆으로 넘김 (부드러운 스크롤 Lenis 보다 먼저 받아서 처리)
+    // 기획서가 화면 위쪽까지 올라와 있고, 페이지가 맨 밑에 실제로 닿았을 때만 옆으로 넘김
+    const atBottom = () => {
+      const L = window.lenis, r = wrap.getBoundingClientRect();
+      if (r.top > innerHeight * .45) return false;
+      const nativeEnd = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 3;
+      return nativeEnd || !!(L && L.limit && L.scroll >= L.limit - 2);
+    };
+    // 맨 밑까지 내려온 그 스크롤(관성 포함)로는 1페이지를 넘기지 않음 → 맨 밑에 멈춘 뒤 새로 스크롤해야 넘어감
+    let pageAt = 0, pageAbs = 0;
+    // 트랙패드는 손을 뗀 뒤에도 관성으로 스크롤이 이어짐 → 그 관성으로는 더 넘기지 않음
+    // 대신 관성이 잦아드는 중에 다시 세게 스크롤하면(새 동작) 바로 다음 장으로
+    let locked = false, quiet = 0, sum = 0, lastAbs = 0, lockedAt = 0;
+    const release = () => { clearTimeout(quiet); quiet = setTimeout(() => { locked = false; sum = 0; lastAbs = 0; }, 140); };
+    addEventListener("wheel", e => {
+      if (!desk() || e.ctrlKey) return;
+      let dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY, dx = e.deltaMode === 1 ? e.deltaX * 32 : e.deltaX;
+      const sideways = Math.abs(dx) > Math.abs(dy);
+      if (sideways) { if (!strip.contains(e.target)) return; dy = dx; }   // 기획서 위에서 옆으로 쓸어도 한 장씩
+      const abs = Math.abs(dy), now = performance.now();
+      if (locked) {
+        const fresh = now - lockedAt > 260 && abs > 8 && abs > lastAbs * 1.8;   // 잦아들던 스크롤이 다시 커짐 = 새로 스크롤함
+        lastAbs = abs;
+        if (!fresh) { if (sideways || atBottom()) { e.preventDefault(); e.stopPropagation(); } release(); return; }
+        locked = false; sum = 0;
+      }
+      const k = nearest(), last = figs.length - 1;
+      if (!sideways) {
+        const sameGesture = now - pageAt < 200 && !(abs > 8 && abs > pageAbs * 1.8);   // 페이지를 내리던 스크롤이 아직 이어지는 중
+        if (!atBottom() || sameGesture) { pageAt = now; pageAbs = abs; return; }
+      }
+      if ((dy > 0 && k >= last && (tx === null ? strip.scrollLeft : tx) >= maxX() - 2) || (dy < 0 && k <= 0 && (tx === null ? strip.scrollLeft : tx) < 2)) return;   // 끝 장이면 페이지 스크롤로
+      e.preventDefault(); e.stopPropagation();
+      sum += dy;
+      if (Math.abs(sum) < 6) return;                                    // 아주 작은 떨림만 무시
+      locked = true; lockedAt = now; lastAbs = abs; release();
+      go(k + (sum > 0 ? 1 : -1));
+    }, { passive: false, capture: true });
+
+    // 마우스로 끌어서 넘기기
+    let down = null;
+    strip.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" || e.button) return; anim = null; tx = null; down = { x: e.clientX, l: strip.scrollLeft, k: nearest() }; strip.classList.add("drag"); });
+    addEventListener("pointermove", e => { if (!down) return; strip.scrollLeft = down.l - (e.clientX - down.x); });
+    addEventListener("pointerup", e => {
+      if (!down) return; const dx = e.clientX - down.x, k0 = down.k; down = null; strip.classList.remove("drag");
+      go(Math.abs(dx) > 60 ? k0 + (dx < 0 ? 1 : -1) : k0);              // 조금만 끌어도 그 방향 한 장
+    });
+  }
+})();
+</script>
+</body>
+</html>

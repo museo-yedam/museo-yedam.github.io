@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무쇠-김예담 포트폴리오</title>
+<meta name="description" content="AI로 속도를 더한, 기획부터 편집까지 끝까지 책임지는 하이브리드 PD 김예담의 포트폴리오입니다.">
+<script>try { if (!sessionStorage.getItem("museo2-seen") && location.hash !== "#about" && location.hash !== "#contact") document.documentElement.classList.add("is-loading", "show-loader"); } catch (e) {}
+  // 안전장치: 무슨 일이 있어도 7초 뒤에는 로딩 화면을 치움
+  setTimeout(function () { var h = document.documentElement; if (h.classList.contains("show-loader")) { h.classList.remove("is-loading", "show-loader"); } }, 7000);</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@300..600&family=Instrument+Serif:ital@1&display=swap">
+<link rel="icon" href="favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="무쇠 MUSEO · 김예담 포트폴리오">
+<meta property="og:description" content="AI로 속도를 더한, 기획부터 편집까지 끝까지 책임지는 김예담의 포트폴리오입니다.">
+<meta property="og:image" content="og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css?v=36">
+</head>
+<body data-page="home">
+  <div class="loader" aria-hidden="true">
+    <div class="loader-w">
+      <div class="loader-row">
+        <div class="loader-text">
+          <span class="ln"><span>무쇠 MUSEO</span></span>
+          <span class="ln"><span>Portfolio © 2026</span></span>
+        </div>
+        <div class="loader-no"><span class="ln"><span class="loader-num">0</span></span></div>
+      </div>
+      <div class="loader-line"><i></i></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="bloom"><canvas id="bloom" aria-hidden="true"></canvas></div>
+      <div class="hero-tx">
+        <p class="hero-role rv-h" id="heroRole" aria-live="off"></p>
+        <h1 class="hero-name rv-h" id="heroName"></h1>
+        <p class="hero-head rv-h" id="heroHead"></p>
+      </div>
+      <p class="hero-hint" id="hint"></p>
+      <p class="hero-corner l rv-h" id="corner"></p>
+      <p class="hero-corner r rv-h">Scroll <span class="arrow">↓</span></p>
+    </section>
+
+    <section class="reel wrap" id="reel" hidden></section>
+
+    <section class="spiral" id="works" aria-label="Selected Work"></section>
+
+    <section class="section wrap home-projects">
+      <div class="sec-head"><p class="label rv">Projects</p><a class="more rv" href="projects.html">All Projects →</a></div>
+      <div class="index" id="homeIndex" aria-label="프로젝트 목록"></div>
+    </section>
+
+    <div id="about">
+      <section class="section wrap">
+        <div class="split"><p class="label rv">Experience</p><div class="body"><ul class="rows" id="exp"></ul></div></div>
+      </section>
+      <section class="section wrap">
+        <div class="split"><p class="label rv">Awards</p><div class="body"><ul class="rows" id="awards"></ul></div></div>
+      </section>
+      <section class="section wrap" id="compSec">
+        <div class="split"><p class="label rv">Completion</p><div class="body"><ul class="rows" id="comp"></ul></div></div>
+      </section>
+    </div>
+
+    <section class="section wrap" id="clientsSec" hidden>
+      <div class="split"><p class="label rv">Clients</p><div class="body"><p class="t-large rv" id="clients"></p></div></div>
+    </section>
+  </main>
+
+<script src="data.js?v=4"></script>
+<script src="site.js?v=14"></script>
+<script src="bloom.js?v=28"></script>
+<script src="works.js?v=13"></script>
+<script>
+(() => {
+  const { S, rotateRoles, rows, canHover } = MUSEO;
+  const $ = id => document.getElementById(id);
+
+  // ---------- 첫 화면 글자 ----------
+  $("heroName").textContent = S.realName;
+  $("heroHead").textContent = S.headline;
+  // 서울 현재 시각 (1초마다)
+  const corner = $("corner");
+  const clock = () => {
+    if (!corner.isConnected) return;
+    let tm = "";
+    try { tm = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date()); } catch (e) {}
+    corner.textContent = `${S.city} ${tm ? "· " + tm + " KST" : "· " + S.year}`;
+  };
+  clock(); setInterval(clock, 1000);
+  $("hint").textContent = canHover ? "꽃을 스치거나, 잡고 끌어 꽃잎을 날려 보세요" : "꽃을 옆으로 쓸어 꽃잎을 날려 보세요";
+  rotateRoles($("heroRole"));
+
+  // ---------- 쇼릴 (heroVideo 가 있을 때만) ----------
+  if (S.heroVideo) {
+    $("reel").hidden = false;
+    $("reel").innerHTML = `<div class="frame"><div class="player"><video src="${S.heroVideo}" playsinline preload="metadata" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback></video></div></div>`;
+  }
+
+  // ---------- 대표 작업 3개: 나선형으로 주르륵 (works.js) ----------
+  Works($("works"), S.projects.slice(0, 3));
+
+  // ---------- 전체 프로젝트 목록 → 경력 → 수상 → 수료 ----------
+  MUSEO.projectIndex($("homeIndex"));
+  $("exp").innerHTML = rows(S.experience);
+  $("awards").innerHTML = rows(S.awards);
+  if (S.completion && S.completion.length) $("comp").innerHTML = rows(S.completion); else $("compSec").hidden = true;
+  MUSEO.reveal();
+  if (S.clients && S.clients.length) { $("clientsSec").hidden = false; $("clients").textContent = S.clients.join(" · "); }
+
+  // ---------- 글자꽃 + 로딩 ----------
+  const hint = $("hint");
+  const bloom = Bloom($("bloom"), { onPlay: () => hint.classList.add("off") });
+  const heroIn = () => document.querySelectorAll(".rv-h").forEach((el, k) => setTimeout(() => el.classList.add("in"), 120 + k * 140));
+  const html = document.documentElement;
+
+  if (html.classList.contains("show-loader")) {
+    try { sessionStorage.setItem("museo2-seen", "1"); } catch (e) {}
+    const loader = document.querySelector(".loader"), num = loader.querySelector(".loader-num"), bar = loader.querySelector(".loader-line i");
+    requestAnimationFrame(() => requestAnimationFrame(() => loader.classList.add("go")));
+    const t0 = performance.now(), MIN = 2000, MAX = 4500;
+    let loaded = document.readyState === "complete", done = false;
+    addEventListener("load", () => { loaded = true; });
+    const finish = () => {
+      if (done) return; done = true;
+      loader.classList.add("done");
+      html.classList.remove("is-loading");
+      if (window.lenis) lenis.start();
+      bloom.start(); heroIn();
+      setTimeout(() => { loader.remove(); html.classList.remove("show-loader"); }, 1400);
+    };
+    const tick = () => {
+      if (done) return;
+      const el = performance.now() - t0;
+      const k = Math.min(el / MIN, (loaded || el >= MAX) ? 1 : .9);
+      num.textContent = Math.round(k * 100);
+      bar.style.transform = `scaleX(${k})`;
+      if (k >= 1) setTimeout(finish, 250); else requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    setTimeout(finish, MAX + 1500);   // 어떤 경우에도 로딩 화면이 남지 않게
+  } else {
+    bloom.start(); heroIn();
+  }
+
+  // 다른 페이지에서 About 을 눌러 왔으면, 화면이 다 자리 잡은 뒤 경력 부분으로 이동
+  if (location.hash === "#about") {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    const go = () => MUSEO_goAbout(true);
+    requestAnimationFrame(() => requestAnimationFrame(go));
+    addEventListener("load", () => setTimeout(go, 50), { once: true });
+  }
+  // 프로젝트 상세 페이지에서 Contact 를 눌러 왔으면 맨 밑 연락처로
+  if (location.hash === "#contact") {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    const go = () => MUSEO_goContact(true);
+    requestAnimationFrame(() => requestAnimationFrame(go));
+    addEventListener("load", () => setTimeout(go, 50), { once: true });
+  }
+})();
+</script>
+</body>
+</html>

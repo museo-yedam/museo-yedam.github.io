@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About / 무쇠-김예담 포트폴리오</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@300..600&family=Instrument+Serif:ital@1&display=swap">
+<link rel="icon" href="favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="무쇠 MUSEO · 김예담 포트폴리오">
+<meta property="og:description" content="AI로 속도를 더한, 기획부터 편집까지 끝까지 책임지는 김예담의 포트폴리오입니다.">
+<meta property="og:image" content="og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css?v=36">
+</head>
+<body data-page="about">
+  <main class="wrap">
+    <section class="page-top">
+      <p class="label rv">About</p>
+      <h1 class="about-title rv" style="margin-top:14px"><span id="tName"></span><span id="tRole"></span></h1>
+    </section>
+
+    <section class="grid profile">
+      <div class="photo rv sharp" id="photo"></div>
+      <div class="intro" id="intro"></div>
+    </section>
+
+    <section class="section"><div class="split"><p class="label rv">Experience</p><div class="body"><ul class="rows" id="exp"></ul></div></div></section>
+    <section class="section"><div class="split"><p class="label rv">Awards</p><div class="body"><ul class="rows" id="awards"></ul></div></div></section>
+    <section class="section" id="compSec"><div class="split"><p class="label rv">Completion</p><div class="body"><ul class="rows" id="comp"></ul></div></div></section>
+  </main>
+
+<script src="data.js?v=4"></script>
+<script src="site.js?v=14"></script>
+<script src="bloom.js?v=28"></script>
+<script>
+(() => {
+  const { S, rows } = MUSEO;
+  const $ = id => document.getElementById(id);
+  $("tName").textContent = S.realName;
+  $("tRole").innerHTML = `${S.role} <em>in ${S.city}</em>`;
+  $("intro").innerHTML = S.intro.map(t => `<p class="rv">${t}</p>`).join("");
+  $("exp").innerHTML = rows(S.experience);
+  $("awards").innerHTML = rows(S.awards);
+  if (S.completion && S.completion.length) $("comp").innerHTML = rows(S.completion); else $("compSec").hidden = true;
+
+  // 사진이 있으면 사진, 없으면 작은 글자꽃
+  if (S.photo) {
+    $("photo").innerHTML = `<img src="${S.photo}" alt="${S.realName}">`;
+  } else {
+    $("photo").innerHTML = `<canvas aria-hidden="true"></canvas>`;
+    Bloom($("photo").querySelector("canvas"), { compact: true }).start();
+  }
+})();
+</script>
+</body>
+</html>
