@@ -12,18 +12,19 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://museo-yedam.github.io/">
-<meta property="og:title" content="무쇠 MUSEO · 김예담 포트폴리오">
-<meta property="og:description" content="AI로 속도를 더한, 기획부터 편집까지 끝까지 책임지는 김예담의 포트폴리오입니다.">
+<meta property="og:title" content="무쇠 MUSEO / 김예담 포트폴리오">
+<meta property="og:description" content="AI로 속도를 더한, 기획부터 제작과 개선까지 끝까지 책임지는 김예담의 포트폴리오입니다.">
 <meta property="og:image" content="https://museo-yedam.github.io/site2/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=36">
-<script src="data.js?v=4"></script>
-<script src="themes.js?v=3"></script>
+<link rel="stylesheet" href="site.css?v=42">
+<script src="data.js?v=9"></script>
+<script src="themes.js?v=5"></script>
+<script src="cursortheme.js?v=2" defer></script>
 </head>
 <body data-page="project">
   <main class="wrap page-top" id="detail"></main>
 
-<script src="site.js?v=14"></script>
+<script src="site.js?v=15"></script>
 <script>
 (() => {
   const { S, isV } = MUSEO;
@@ -51,7 +52,7 @@
   const roleList = p.toolsLabel === "My Role" && p.tools ? p.tools : null;
   const extraTools = roleList ? null : p.tools;
   const links = p.links || [];
-  const runLine = arr => `<dd class="role-line"><span class="rl-in"><span>${arr.join("  ·  ")}</span></span></dd>`;   // 한 줄 (길면 옆으로 흐름)
+  const runLine = arr => `<dd class="role-line"><span class="rl-in"><span>${arr.join("  /  ")}</span></span></dd>`;   // 한 줄 (길면 옆으로 흐름)
 
   document.getElementById("detail").innerHTML = `
     <header class="grid d-head">

@@ -133,7 +133,7 @@
     const el = document.getElementById("about");
     if (!el) return false;
     // Experience 줄이 화면 위쪽에 오게 하되, 그 위(프로젝트 목록)는 보이지 않도록 섹션의 위 여백 안쪽에서 멈춤
-    const sec = el.querySelector(".section") || el, row = sec.querySelector(".split") || sec;
+    const sec = el.querySelector(".section") || el, row = sec.querySelector(".ha-grid, .split") || sec;
     const pad = parseFloat(getComputedStyle(sec).paddingTop) || 0;
     const y = row.getBoundingClientRect().top + scrollY - Math.max(84, Math.min(130, pad - 16));
     if (window.lenis && !instant) lenis.scrollTo(y, { duration: 1.4 }); else scrollTo({ top: y, behavior: instant || still ? "auto" : "smooth" });

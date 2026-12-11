@@ -86,7 +86,7 @@ window.Works = function (sec, list) {
     el._t = setInterval(() => {
       f++;
       const k = f / total;
-      el.textContent = [...text].map((ch, i) => (ch === " " || i / text.length < k) ? ch : GL[(Math.random() * GL.length) | 0]).join("");
+      el.textContent = [...text].map((ch, i) => (ch === " " || ch === "\n" || i / text.length < k) ? ch : GL[(Math.random() * GL.length) | 0]).join("");
       if (f >= total) { clearInterval(el._t); el.textContent = text; }
     }, 28);
   };
@@ -98,8 +98,8 @@ window.Works = function (sec, list) {
     const old = active; active = k;
     const p = list[k];
     $("spNum").textContent = pad(k);
-    scramble($("spTitle"), p.title);
-    $("spTag").textContent = `${p.tag} · ${p.year}`;
+    scramble($("spTitle"), p.title.replace(" BX 설계", "\nBX 설계"));
+    $("spTag").textContent = `${p.tag} / ${p.year}`;
     $("spGo").href = `project.html?i=${k}`;
     dots.forEach((d, i) => d.classList.toggle("on", i === k));
     cards.forEach((c, i) => c.classList.toggle("is-front", i === k));

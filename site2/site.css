@@ -565,3 +565,14 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 @media (max-width: 767px) { .meta > div.m-wide { grid-column: 1 / -1; } }
 /* 기획서 페이지: 액자 · 테두리 없이 이미지만 */
 .slides .frame, .slides figure .frame { padding: 0; background: none; border: 0; box-shadow: none; outline: 0; }
+
+/* 12/9 수정 */
+h1.rv { font-weight: 700; }
+.sp-title { white-space: pre-line; }
+html,body,*{cursor:url(cursor_arrow.svg?v=3) 1 1,auto}
+a,a *,button,button *,[role=button]{cursor:url(cursor_hand.svg?v=3) 14 1,pointer!important}
+.cursor{display:none!important}
+html,html *,html.own-cursor:not(.is-fs),html.own-cursor:not(.is-fs) *,.bloom canvas,.photo canvas,.slides.drag{cursor:url(cursor_arrow.svg?v=3) 1 1,auto!important}
+html a,html a *,html button,html button *,html [role=button],html .pl-track{cursor:url(cursor_hand.svg?v=3) 14 1,pointer!important}
+.player.is-idle,.player.is-idle *{cursor:none!important}
+html.own-cursor:not(.is-fs) a,html.own-cursor:not(.is-fs) a *,html.own-cursor:not(.is-fs) button,html.own-cursor:not(.is-fs) button *,html.own-cursor:not(.is-fs) [role=button],html.own-cursor:not(.is-fs) .pl-track,html:not(.own-cursor) a,html:not(.own-cursor) a *,html:not(.own-cursor) button,html:not(.own-cursor) button *{cursor:url(cursor_hand.svg?v=3) 14 1,pointer!important}
