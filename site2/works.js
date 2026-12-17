@@ -18,7 +18,7 @@ window.Works = function (sec, list) {
   if (still || n < 2) {
     sec.classList.add("spiral-flat");
     sec.innerHTML = `<div class="wrap"><div class="sec-head"><p class="label">Selected Work</p><a class="more" href="projects.html">All Projects →</a></div>
-      <div class="cards">${list.map((p, i) => `<a class="card" href="project.html?i=${i}" data-work="${i}">${media(p)}
+      <div class="cards">${list.map((p, i) => `<a class="card" href="project.html?i=${window.SITE.projects.indexOf(p)}" data-work="${i}">${media(p)}
       <p class="card-meta"><span>${pad(i)}</span><span>${p.year}</span></p><h3 class="card-title">${p.title}</h3><p class="card-tag">${p.tag}</p></a>`).join("")}</div></div>`;
     window.MUSEO.bindHover(sec);
     return;
@@ -29,7 +29,7 @@ window.Works = function (sec, list) {
       <div class="sp-petals" aria-hidden="true">${Array.from({ length: 10 }, () => "<i></i>").join("")}</div>
       <div class="sp-head wrap"><p class="label">Selected Work</p><a class="more" href="projects.html">All Projects →</a></div>
       <div class="sp-scene"><div class="sp-axis">
-        ${list.map((p, i) => `<a class="sp-card${p.thumbRatio === "9/16" ? " is-v" : ""}" href="project.html?i=${i}" data-k="${i}" aria-label="${p.title}">
+        ${list.map((p, i) => `<a class="sp-card${p.thumbRatio === "9/16" ? " is-v" : ""}" href="project.html?i=${window.SITE.projects.indexOf(p)}" data-k="${i}" aria-label="${p.title}">
           ${'<i class="sp-edge"></i>'.repeat(2)}
           <div class="sp-sheet">
             <div class="sp-screen">${media(p)}</div>
@@ -42,7 +42,7 @@ window.Works = function (sec, list) {
         <p class="sp-num"><b id="spNum">01</b><span>/ ${pad(n - 1)}</span></p>
         <h3 class="sp-title" id="spTitle"></h3>
         <p class="sp-tag" id="spTag"></p>
-        <a class="more sp-go" id="spGo" href="project.html?i=0">View project →</a>
+        <a class="more sp-go" id="spGo" href="project.html?i=${window.SITE.projects.indexOf(list[0])}">View project →</a>
       </div>
       <div class="sp-rail" aria-hidden="true">${list.map(() => "<i></i>").join("")}<b></b></div>
     </div>`;
@@ -100,7 +100,7 @@ window.Works = function (sec, list) {
     $("spNum").textContent = pad(k);
     scramble($("spTitle"), p.title.replace(" BX 설계", "\nBX 설계").replace("탑승 전, ", "탑승 전,\n"));
     $("spTag").textContent = `${p.tag} / ${p.year}`;
-    $("spGo").href = `project.html?i=${k}`;
+    $("spGo").href = `project.html?i=${window.SITE.projects.indexOf(list[k])}`;
     dots.forEach((d, i) => d.classList.toggle("on", i === k));
     cards.forEach((c, i) => c.classList.toggle("is-front", i === k));
     if (old > -1 && playing === old) { stopPreview(cards[old].querySelector(".preview-vid")); playing = -1; }

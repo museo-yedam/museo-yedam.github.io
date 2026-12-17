@@ -349,7 +349,7 @@
   // ---------- 전체 프로젝트 목록 (Year / Project / Client / Category) + 마우스를 따라다니는 미리보기 ----------
   const projectIndex = root => {
     root.innerHTML = `<div class="index-head label"><span>Year</span><span>Project</span><span class="c-client">Client</span><span class="c-tag">Category</span></div>` +
-      S.projects.map((p, i) => `
+      [...S.projects.map((p, i) => [p, i]).filter(([p]) => !p.ai), ...S.projects.map((p, i) => [p, i]).filter(([p]) => p.ai)].map(([p, i]) => `
       <a class="index-row rv" href="project.html?i=${i}" data-i="${i}">
         <span class="c-year"><i></i>${p.year}</span>
         <span class="c-title">${p.title}</span>

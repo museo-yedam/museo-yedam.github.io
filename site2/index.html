@@ -130,7 +130,7 @@ html,body,.bokeh{background:linear-gradient(180deg,#6f7fc0 0%,#8f9ad2 45%,#b9b8e
   </main>
 
 <script src="data.js?v=14"></script>
-<script src="site.js?v=16"></script>
+<script src="site.js?v=17"></script>
 <script>window.BLOOM_THEME={glow:["rgba(0,0,0,0)"],noGlow:true,tint:.15,noGlow2:true,solid:true,
 pal:(A,G,F,N)=>{const S=["#58640E","#AAA125"],Y=["#c08a10","#FEC425"];return[
  [["#c8704a","#FFD9BC"],["#d09a40","#FEE6A0"],["#c0503a","#FBA080"],Y,["#4a6a1e","#a8c060"],F,["#e08a6a","#FFE8D8"],N],
@@ -143,7 +143,7 @@ layouts:{wide:[[.5,.24,.95,0,1,0,-.3,1.05],[.82,.36,.9,.08,0,0,.45,1],[.17,.22,.
 <script>window.BLOOM_THEME.layouts.wide.forEach(l=>{l[1]=.24+l[1]*.76})</script>
 <script src="bloom_fill.js?v=1"></script>
 <script>window.Bloom||document.write('<script src="bloom_fill.js?v=1&retry=1"><\/script>')</script>
-<script src="works.js?v=14"></script>
+<script src="works.js?v=15"></script>
 <script>
 (() => {
   const { S, rotateRoles, rows, canHover } = MUSEO;
@@ -171,7 +171,7 @@ layouts:{wide:[[.5,.24,.95,0,1,0,-.3,1.05],[.82,.36,.9,.08,0,0,.45,1],[.17,.22,.
   }
 
   // ---------- 대표 작업 3개: 나선형으로 주르륵 (works.js) ----------
-  Works($("works"), S.projects.slice(0, 3));
+  Works($("works"), S.projects.filter(p => !p.ai).slice(0, 3));
   const ai = S.projects.map((p, k) => [p, k]).filter(([p]) => p.ai);
   if (ai.length) {
     $("aiSec").hidden = false;
