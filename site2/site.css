@@ -576,3 +576,36 @@ html,html *,html.own-cursor:not(.is-fs),html.own-cursor:not(.is-fs) *,.bloom can
 html a,html a *,html button,html button *,html [role=button],html .pl-track{cursor:url(cursor_hand.svg?v=3) 14 1,pointer!important}
 .player.is-idle,.player.is-idle *{cursor:none!important}
 html.own-cursor:not(.is-fs) a,html.own-cursor:not(.is-fs) a *,html.own-cursor:not(.is-fs) button,html.own-cursor:not(.is-fs) button *,html.own-cursor:not(.is-fs) [role=button],html.own-cursor:not(.is-fs) .pl-track,html:not(.own-cursor) a,html:not(.own-cursor) a *,html:not(.own-cursor) button,html:not(.own-cursor) button *{cursor:url(cursor_hand.svg?v=3) 14 1,pointer!important}
+
+/* AI Shorts 격자 */
+.ai-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 20px; margin-top: 28px; }
+.ai-card { display: block; color: var(--fg); }
+.ai-thumb { position: relative; aspect-ratio: 9/16; overflow: hidden; border-radius: 6px; background: #2a1016; }
+.ai-thumb img, .ai-thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ai-thumb video { opacity: 0; transition: opacity .3s; }
+.ai-card.on .ai-thumb video { opacity: 1; }
+.ai-title { margin-top: 12px; font-size: 16px; font-weight: 500; word-break: keep-all; }
+.ai-tag { margin-top: 4px; font-size: 13px; color: var(--mut); word-break: keep-all; }
+@media (max-width: 900px) { .ai-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 14px; } }
+
+/* Role 한 칸을 윗줄 오른쪽으로 */
+.meta.has-rtop > div:nth-child(1) { grid-column: 4 / span 3; }
+.meta.has-rtop > div:nth-child(2) { grid-column: 7 / span 2; }
+.meta.has-rtop > div:nth-child(3) { grid-column: 9 / span 2; }
+.meta.has-rtop > div.m-role-top { grid-column: 11 / span 2; }
+.meta.has-rtop > div.m-links { grid-column: 4 / span 9; }
+.meta.has-rtop > div.m-links dd.links { flex-direction: row; gap: 18px; }
+@media (max-width: 767px) { .meta.has-rtop > div:nth-child(n) { grid-column: 1 / -1; } }
+
+/* 수료증 세부 과정 토글 */
+.rows details.sub { margin-top: 10px; font-size: 14px; }
+.rows details.sub summary { cursor: pointer; list-style: none; color: var(--mut); font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+.rows details.sub summary::-webkit-details-marker { display: none; }
+.rows details.sub summary::before { content: "+"; display: inline-block; width: 12px; transition: transform .3s; }
+.rows details.sub[open] summary::before { content: "−"; }
+.rows details.sub ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.rows details.sub li { display: flex; gap: 14px; align-items: baseline; word-break: keep-all; }
+.rows details.sub .sy { color: var(--mut); font-variant-numeric: tabular-nums; flex: none; width: 58px; }
+.rows details.sub li a { color: var(--rose-d); }
+.rows details.sub ul li { padding: 0; border: 0; grid-template-columns: none; min-height: 0; }
+.rows details.sub ul li::before, .rows details.sub ul li::after { display: none; }

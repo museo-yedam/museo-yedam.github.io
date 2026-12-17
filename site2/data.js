@@ -6,9 +6,9 @@
 window.SITE = {
   name: "무쇠 MUSEO",        // 퍼스널 브랜드 이름 (로고 / 로딩 / ©)
   realName: "김예담",
-  role: "콘텐츠 마케터",
-  roles: ["콘텐츠 마케터", "브랜드 마케터"],   // 홈 첫 화면 아래에서 번갈아 바뀌는 직무
-  headline: "AI로 속도를 더한, 기획부터 제작과 개선까지 끝까지 책임지는 콘텐츠 마케터입니다.",
+  role: "브랜드 마케터",
+  roles: ["브랜드 마케터"],   // 홈 첫 화면 아래에서 번갈아 바뀌는 직무
+  headline: "AI로 속도를 더한, 기획부터 제작과 개선까지 끝까지 책임지는 브랜드 마케터입니다.",
   city: "Seoul",
   // 첫 화면 영상. 예) "../asset/showreel.mp4"  비워 두면 갈색 그라데이션 임시 화면이 나옵니다.
   heroVideo: "",
@@ -16,7 +16,7 @@ window.SITE = {
   email: "yefam2939@gmail.com",
   phone: "",   // 비워 두면 연락처에 안 나옴
   intro: [
-    "저는 기획부터 제작과 개선까지 책임지고, AI로 더 빠르게 더 많은 영상을 만드는 콘텐츠 마케터입니다.",
+    "저는 기획부터 제작과 개선까지 책임지고, AI로 더 빠르게 더 많은 영상을 만드는 브랜드 마케터입니다.",
     "계원예술대학교 영상디자인과에서 영상을 공부하며 웹툰 원작 드라마의 대본 각색과 콘티, 홍보용 숏폼 영상까지 이야기를 화면으로 옮기는 과정을 처음부터 끝까지 경험했습니다. 생성형 AI를 기획과 이미지, 편집 단계에 적극적으로 활용해, 콘텐츠가 많이 필요한 브랜드가 더 빠르고 꾸준하게 이야기할 수 있도록 돕고 싶습니다."
   ],
   photo: "",   // About 페이지 사진. 예) "../asset/me.jpg"
@@ -40,12 +40,18 @@ window.SITE = {
   ],
   // 수료. file 은 수료증 PDF (누르면 새 탭으로 열림)
   completion: [
-    { year: "2026.11", text: "Google AI for Writing and Communicating", detail: "Google / Coursera", file: "../asset/certificates/google-ai-writing-communicating.pdf" },
-    { year: "2026.11", text: "Google AI for Research and Insights", detail: "Google / Coursera", file: "../asset/certificates/google-ai-research-insights.pdf" },
+    { year: "2026.12", text: "Google AI Professional Certificate", detail: "Google / Coursera, 8개 과정 수료", file: "../asset/certificates/google-ai-professional-certificate.pdf",
+      sub: [
+        { year: "2026.12", text: "AI for App Deployment", file: "../asset/certificates/google-ai-app-deployment.pdf" },
+        { year: "2026.12", text: "AI for App Building", file: "../asset/certificates/google-ai-app-building.pdf" },
+        { year: "2026.12", text: "AI for Content Creation", file: "../asset/certificates/google-ai-content-creation.pdf" },
+        { year: "2026.11", text: "AI for Writing and Communicating", file: "../asset/certificates/google-ai-writing-communicating.pdf" },
+        { year: "2026.11", text: "AI for Research and Insights", file: "../asset/certificates/google-ai-research-insights.pdf" },
+        { year: "2026.11", text: "AI for Brainstorming and Planning", file: "../asset/certificates/google-ai-brainstorming-planning.pdf" },
+        { year: "2026.09", text: "AI for Data Analysis", file: "../asset/certificates/google-ai-data-analysis.pdf" },
+        { year: "2026.09", text: "AI Fundamentals", file: "../asset/certificates/google-ai-fundamentals.pdf" }
+      ] },
     { year: "2026.11", text: "Canva Essentials", detail: "Canva Design School", file: "../asset/certificates/canva-essentials.pdf" },
-    { year: "2026.11", text: "Google AI for Brainstorming and Planning", detail: "Google / Coursera", file: "../asset/certificates/google-ai-brainstorming-planning.pdf" },
-    { year: "2026.09", text: "Google AI for Data Analysis", detail: "Google / Coursera", file: "../asset/certificates/google-ai-data-analysis.pdf" },
-    { year: "2026.09", text: "Google AI Fundamentals", detail: "Google / Coursera", file: "../asset/certificates/google-ai-fundamentals.pdf" },
     { year: "2026.08 – 2026.09", text: "디자인 직무부트캠프", detail: "(주)코멘토 / 현직 대기업 브랜드 경험 디자이너와 함께 ‘브랜드 디자인’ 실무 경험하기", file: "../asset/certificates/comento-design-bootcamp.pdf" }
   ],
   clients: [],   // 생기면 이름을 넣으세요. 비어 있으면 홈에서 안 보임
@@ -80,7 +86,7 @@ window.SITE = {
       tools: ["Claude: 기획 / 프롬프트", "ChatGPT: 캐릭터 시트 / 이미지", "Higgsfield: 영상 생성", "Suno: 뉴스 배경음악", "Premiere Pro: 편집"],
       links: [{ label: "Instagram 원본 영상", href: "https://www.instagram.com/reel/DaZq-oui8_Q/" }],
       images: [] },
-    { year: "2026", client: "블랙야크 BAC / 코멘토 직무부트캠프", title: "블랙야크 VIP 고객초청행사 BX 설계", tag: "BX 설계 / 브랜드 디자인", color: "#1b2a3a",
+    { year: "2026.09", client: "블랙야크 BAC / 코멘토 직무부트캠프", title: "블랙야크 VIP 고객초청행사 BX 설계", tag: "BX 설계 / 브랜드 디자인", color: "#1b2a3a",
       image: "../asset/projects/blackyak/page-03-concept.jpg", layout: "square",
       previewImages: ["../asset/projects/blackyak/page-03-concept.jpg", "../asset/projects/blackyak/page-04-banner.jpg", "../asset/projects/blackyak/page-05-invitation.jpg", "../asset/projects/blackyak/page-05b-mockup-print.jpg"],
       role: "전체 개인 제작",
@@ -156,5 +162,15 @@ window.SITE = {
         { src: "../asset/projects/actionboard/today.jpg", cap: "05 오늘: 오늘 해 볼 단계 하나와 5분 타이머" },
         { src: "../asset/projects/actionboard/plan-idea.jpg", cap: "From saved, to tried.: 바라보는 비전보드에서, 행동하는 액션보드로" }
       ] },
+    { year: "2026.12", client: "비공식 콘셉트 광고", title: "ZARA 체리스테인 15초 광고", tag: "AI 숏폼 / 제품 광고", color: "#5e1a26", ai: true,
+      image: "../asset/projects/zara/thumb-end.jpg", thumbRatio: "9/16", vertical: true, video: "../asset/projects/zara/zara.mp4", previewStart: 1, previewClip: "../asset/projects/zara/preview.mp4",
+      role: "전체 개인 제작",
+      desc: [
+        "향수 제품 하나를 AI 이미지와 영상 생성, 편집으로 15초 세로 광고까지 완성한 작업입니다. 체리 과즙이 번지는 장면을 향의 이미지로 연결했습니다.",
+        "기준 스틸을 먼저 확정해 모든 컷의 시작 프레임으로 쓰고, 스틸에서 영상으로 컷 10개를 생성한 뒤 Premiere Pro로 속도와 흐름을 다듬었습니다. 로고 모션은 Remotion으로, 135BPM 하드테크노 음악은 코드로 직접 합성했습니다.",
+        "시점이 90도 바뀌는 장면에서 병이 굴러버리는 문제는 \u201c카메라가 병과 함께 움직이고 병은 화면에 고정\u201d이라는 프롬프트로 해결했습니다."
+      ],
+      tools: ["Claude: 기획 / 프롬프트", "이미지 생성: 기준 스틸", "Veo / Flow: 영상 생성", "Premiere Pro: 편집", "Remotion: 로고 모션", "코드 합성: 음악"],
+      images: [] },
   ]
 };

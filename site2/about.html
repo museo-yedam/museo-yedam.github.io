@@ -16,8 +16,8 @@
 <meta property="og:description" content="AI로 속도를 더한, 기획부터 제작과 개선까지 끝까지 책임지는 김예담의 포트폴리오입니다.">
 <meta property="og:image" content="https://museo-yedam.github.io/site2/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=42">
-<link rel="stylesheet" href="sky-theme.css?v=27">
+<link rel="stylesheet" href="site.css?v=46">
+<link rel="stylesheet" href="sky-theme.css?v=30">
 </head>
 <body data-page="about">
   <main class="wrap">
@@ -35,8 +35,8 @@
     <section class="section" id="compSec"><div class="split"><p class="label rv">Completion</p><div class="body"><ul class="rows" id="comp"></ul></div></div></section>
   </main>
 
-<script src="data.js?v=9"></script>
-<script src="site.js?v=15"></script>
+<script src="data.js?v=13"></script>
+<script src="site.js?v=16"></script>
 <script src="bloom.js?v=28"></script>
 <script>window.Bloom||document.write('<script src="bloom.js?v=28&retry=1"><\/script>')</script>
 <script>
@@ -45,7 +45,7 @@
   const $ = id => document.getElementById(id);
   $("tName").textContent = S.realName;
   $("tRole").innerHTML = `${S.role} <em>in ${S.city}</em>`;
-  $("intro").innerHTML = S.intro.map(t => `<p class="rv">${t}</p>`).join("");
+  $("intro").innerHTML = `<p class="rv">${S.intro.join(" ").split(/(?<=다\.)\s+/).join("<br>")}</p>`;
   $("exp").innerHTML = rows(S.experience);
   $("awards").innerHTML = rows(S.awards);
   if (S.completion && S.completion.length) $("comp").innerHTML = rows(S.completion); else $("compSec").hidden = true;
@@ -54,6 +54,5 @@
 
 })();
 </script>
-<script src="glassnav.js?v=1"></script>
 </body>
 </html>

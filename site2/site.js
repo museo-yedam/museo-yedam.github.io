@@ -330,7 +330,8 @@
   const rows = list => (list || []).map(e => {
     const links = [...(e.links || []), ...(e.file ? [{ label: "수료증", href: e.file }] : [])];
     return `<li class="rv"><span class="yr"><i></i>${e.year || ""}</span><div><p class="tx">${e.text}${e.detail ? `<span class="dt">${e.detail}</span>` : ""}</p>
-      ${links.length ? `<p class="lk">${links.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}</p>` : ""}</div></li>`;
+      ${links.length ? `<p class="lk">${links.map(l => `<a href="${l.href}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}</p>` : ""}
+      ${e.sub && e.sub.length ? `<details class="sub"><summary>세부 과정 ${e.sub.length}개 보기</summary><ul>${e.sub.map(x => `<li><span class="sy">${x.year || ""}</span><a href="${x.file}" target="_blank" rel="noopener">${x.text} ↗</a></li>`).join("")}</ul></details>` : ""}</div></li>`;
   }).join("");
 
   document.addEventListener("DOMContentLoaded", () => {

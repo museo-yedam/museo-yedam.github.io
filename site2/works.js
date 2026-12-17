@@ -98,7 +98,7 @@ window.Works = function (sec, list) {
     const old = active; active = k;
     const p = list[k];
     $("spNum").textContent = pad(k);
-    scramble($("spTitle"), p.title.replace(" BX 설계", "\nBX 설계"));
+    scramble($("spTitle"), p.title.replace(" BX 설계", "\nBX 설계").replace("탑승 전, ", "탑승 전,\n"));
     $("spTag").textContent = `${p.tag} / ${p.year}`;
     $("spGo").href = `project.html?i=${k}`;
     dots.forEach((d, i) => d.classList.toggle("on", i === k));

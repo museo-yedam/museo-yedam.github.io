@@ -63,3 +63,14 @@ html,body,.bokeh{background:linear-gradient(180deg,#6f7fc0 0%,#8f9ad2 45%,#b9b8e
 @media (max-width:700px){.hero .tagline .tl-intro{font-size:17px!important;line-height:1.35!important;word-break:keep-all}.logo3d canvas{width:min(118vw,76vh)!important;height:min(118vw,76vh)!important}}
 .ha-name{margin-top:0}
 @media (min-width:768px){.profile .intro{grid-column:4/span 9}}
+
+/* 12/17 제목 줄바꿈: 단어 중간 끊김 방지 */
+.sp-title{overflow-wrap:normal!important;word-break:keep-all!important}
+@media (min-width:768px){.sp-info{max-width:calc(30em + 2 * var(--e))!important}}
+
+/* 12/17 상단 메뉴: 상세페이지와 같은 기본 글자 메뉴로 통일 */
+.nav-logo,.nav-links a{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important;padding:4px 0!important;font-size:inherit!important}
+.nav-links{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important;padding:0!important;gap:clamp(18px,2.4vw,34px)!important}
+.glass-pill{display:none!important}
+.hint-l,.hero-corner.r{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;color:#1e1638!important;text-shadow:0 0 10px rgba(255,255,255,.85)}
+.nav-logo,.nav-links a{text-shadow:0 0 10px rgba(255,255,255,.85)}

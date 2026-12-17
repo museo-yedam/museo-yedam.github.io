@@ -16,15 +16,15 @@
 <meta property="og:description" content="AI로 속도를 더한, 기획부터 제작과 개선까지 끝까지 책임지는 김예담의 포트폴리오입니다.">
 <meta property="og:image" content="https://museo-yedam.github.io/site2/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=42">
-<script src="data.js?v=9"></script>
-<script src="themes.js?v=5"></script>
+<link rel="stylesheet" href="site.css?v=46">
+<script src="data.js?v=13"></script>
+<script src="themes.js?v=6"></script>
 <script src="cursortheme.js?v=2" defer></script>
 </head>
 <body data-page="project">
   <main class="wrap page-top" id="detail"></main>
 
-<script src="site.js?v=15"></script>
+<script src="site.js?v=16"></script>
 <script>
 (() => {
   const { S, isV } = MUSEO;
@@ -32,6 +32,7 @@
   let i = parseInt(new URLSearchParams(location.search).get("i"), 10);
   if (!(i >= 0 && i < n)) i = 0;                      // 이상한 번호면 첫 프로젝트
   const p = list[i];
+  const board = p.title.startsWith("탑승 전") ? "ijm.html?embed" : null;
   document.title = `${p.title} / 무쇠-김예담 포트폴리오`;
 
   const li = arr => `<ul>${arr.map(t => `<li>${t}</li>`).join("")}</ul>`;
@@ -59,11 +60,12 @@
       <p class="label rv">${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</p>
       <h1 class="rv">${p.title}</h1>
     </header>
-    <dl class="meta">
+    <dl class="meta${!roleList && p.role ? " has-rtop" : ""}">
       <div class="rv"><dt>Client</dt><dd>${p.client}</dd></div>
       <div class="rv"><dt>Year</dt><dd>${p.year}</dd></div>
       <div class="rv"><dt>Category</dt><dd>${p.tag}</dd></div>
-      ${roleList || p.role ? `<div class="rv m-role${links.length ? "" : " solo"}"><dt>Role</dt>${runLine(roleList || [p.role])}</div>` : ""}
+      ${!roleList && p.role ? `<div class="rv m-role-top"><dt>Role</dt><dd>${p.role}</dd></div>` : ""}
+      ${roleList ? `<div class="rv m-role${links.length ? "" : " solo"}"><dt>Role</dt>${runLine(roleList)}</div>` : ""}
       ${links.length ? `<div class="rv m-links"><dt>Links</dt><dd class="links">${links.map(l => `<a class="more" href="${l.href}" target="_blank" rel="noopener">${l.label} ↗</a>`).join("")}</dd></div>` : ""}
       ${extraTools ? `<div class="rv m-wide"><dt>${p.toolsLabel || "Tools"}</dt>${runLine(extraTools)}</div>` : ""}
       ${p.tools2 ? `<div class="rv m-wide"><dt>Tools</dt>${runLine(p.tools2)}</div>` : ""}
@@ -75,8 +77,9 @@
 
     ${gallery}
 
-    <div class="d-end${p.slides && p.slides.length ? " has-slides" : ""}">
-    ${p.slides && p.slides.length ? `<section class="slides-wrap rv" aria-label="기획서">
+    <div class="d-end${!board && p.slides && p.slides.length ? " has-slides" : ""}">
+    ${board ? `<div aria-hidden="true" style="width:100vw;margin-left:calc(50% - 50vw);height:180px;margin-top:40px;background:linear-gradient(rgba(251,250,240,0),#fbfaf0)"></div><iframe class="board-frame" src="${board}" title="${p.title} 상세" scrolling="no" style="display:block;width:100vw;margin-left:calc(50% - 50vw);border:0;height:100vh"></iframe>` : ""}
+    ${!board && p.slides && p.slides.length ? `<section class="slides-wrap rv" aria-label="기획서">
       <p class="label slides-label">Plan</p>
       <div class="slides" tabindex="0">${p.slides.map((s, k) => `
       <figure><div class="frame"><img src="${s.src}" alt="${s.cap || p.title}" decoding="async" draggable="false"></div>
@@ -109,6 +112,11 @@
     if (document.fonts) document.fonts.ready.then(fit);
     let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fit, 150); });
   });
+
+  const bf = document.querySelector(".board-frame");
+  if (bf) { let fq = 0; const fit = () => { cancelAnimationFrame(fq); fq = requestAnimationFrame(() => { try { const d = bf.contentDocument; if (d && d.body) { const h = d.documentElement.scrollHeight + "px"; if (bf.style.height !== h) bf.style.height = h; } } catch (e) {} }); };
+    bf.addEventListener("load", () => { fit(); try { new ResizeObserver(fit).observe(bf.contentDocument.body); } catch (e) {} setTimeout(fit, 800); });
+    addEventListener("resize", fit); }
 
   // 기획서: 가로로 넘겨 보기
   // - 노트북: 페이지 맨 밑에 닿은 뒤 더 스크롤하면 기획서가 오른쪽으로 넘어감 (위로 스크롤하면 되돌아옴)
