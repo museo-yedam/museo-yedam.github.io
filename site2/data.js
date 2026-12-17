@@ -75,43 +75,6 @@ window.SITE = {
   // 프로젝트: desc 는 상세 페이지 설명, images 는 상세 페이지 이미지들(순서대로 큰 것 → 둘 → 큰 것 …).
   // image 는 목록·카드에 쓰는 대표 이미지.
   projects: [
-    { year: "2026", client: "G5 대학연합 / 고용노동부 안양지청", title: "속보입니다", tag: "AI 숏폼 / 공공 캠페인", color: "#2b3f7a",
-      image: "../asset/projects/g5/thumb-1s.jpg", thumbRatio: "9/16", vertical: true, video: "../asset/projects/g5/sokbo.mp4", previewStart: 1, previewClip: "../asset/projects/g5/preview.mp4",
-      role: "전체 개인 제작",
-      desc: [
-        "취업 준비로 통장 잔고가 바닥난 청년의 이야기를 뉴스 속보 형식으로 풀어, 국민취업지원제도와 고용복지+센터를 알리는 30초 세로 숏폼입니다.",
-        "정책 언어를 청년의 언어로 바꾸는 것을 목표로, 앵커가 구직촉진수당(월 50만 원 × 최대 6개월, 최대 300만 원)과 지원 대상을 짚어 준 뒤 고용복지+센터 방문으로 자연스럽게 이어지도록 구성했습니다.",
-        "기획부터 편집까지 혼자 맡아, Claude로 기획과 프롬프트를 설계하고 ChatGPT로 캐릭터 시트와 장면 이미지를 만든 뒤, Higgsfield로 영상을 생성했습니다. 뉴스 배경음악은 Suno로 직접 만들었고, Premiere Pro로 편집했습니다. G5 대학연합 고용노동부 안양지청장상 공모전에서 우수상을 받았습니다."
-      ],
-      tools: ["Claude: 기획 / 프롬프트", "ChatGPT: 캐릭터 시트 / 이미지", "Higgsfield: 영상 생성", "Suno: 뉴스 배경음악", "Premiere Pro: 편집"],
-      links: [{ label: "Instagram 원본 영상", href: "https://www.instagram.com/reel/DaZq-oui8_Q/" }],
-      images: [] },
-    { year: "2026.09", client: "블랙야크 BAC / 코멘토 직무부트캠프", title: "블랙야크 VIP 고객초청행사 BX 설계", tag: "BX 설계 / 브랜드 디자인", color: "#1b2a3a",
-      image: "../asset/projects/blackyak/page-03-concept.jpg", layout: "square",
-      previewImages: ["../asset/projects/blackyak/page-03-concept.jpg", "../asset/projects/blackyak/page-04-banner.jpg", "../asset/projects/blackyak/page-05-invitation.jpg", "../asset/projects/blackyak/page-05b-mockup-print.jpg"],
-      role: "전체 개인 제작",
-      desc: [
-        "블랙야크 BAC의 명산100, 백두대간, 섬 산100을 모두 완주한 VIP 고객 20명(회당 5인, 4회차)을 위한 고객초청행사의 브랜드 경험을 설계한 프로젝트입니다.",
-        "영업팀 단독으로 진행했던 2020년 행사의 6대 불편(동선 혼잡, 담당자 식별 불가, 시연 대기, 편의 부재, 협의 공간 부재, 브랜드 이미지 괴리)을 출발점으로, 완주 고객을 한국 산의 안내자 ‘셰르파’로 예우하는 컨셉을 세웠습니다. 4주 동안 Discover–Define–Develop–Deliver 흐름에 따라 이해관계자, 고객접점 분석과 서비스 블루프린트를 거쳐, 배너, 초청장, 86인치 스트레치 모니터, 셰르파 인증서, 3관왕 메달 디자인과 제작 가이드, 진행 일정표와 유관부서 R&R까지 혼자 정리했습니다.",
-        "리서치와 기획은 Claude와 함께했고, 시안은 Illustrator로, 배경 사진과 목업은 Gemini(Nano Banana)로 만들었습니다. 하나의 행사를 리서치, 공간 동선, 인쇄물, 디지털 화면, 굿즈까지 여러 방향의 브랜드 경험으로 함께 풀어낸 작업입니다."
-      ],
-      tools2: ["Claude: 리서치 / 기획", "Illustrator: 디자인 시안", "Gemini Nano Banana: 배경 사진 / 목업"],
-      images: [],
-      slides: [
-        { src: "../asset/projects/blackyak/page-01-summary.jpg", cap: "고객초청행사 프로젝트 요약: 목적 / 컨셉 / 일정 / 목표 / 페르소나" },
-        { src: "../asset/projects/blackyak/page-10-schedule.jpg", cap: "진행 일정표" },
-        { src: "../asset/projects/blackyak/page-11-rnr.jpg", cap: "프로젝트 유관부서 R&R" },
-        { src: "../asset/projects/blackyak/page-03-concept.jpg", cap: "디자인 컨셉 및 톤앤매너" },
-        { src: "../asset/projects/blackyak/page-04-banner.jpg", cap: "배너 디자인 시안 / 제작 스펙" },
-        { src: "../asset/projects/blackyak/page-05-invitation.jpg", cap: "초청장 디자인 시안 / 제작 스펙" },
-        { src: "../asset/projects/blackyak/page-05b-mockup-print.jpg", cap: "배너 / 초청장 목업" },
-        { src: "../asset/projects/blackyak/page-06-monitor.jpg", cap: "86인치 스트레치 모니터 디자인 시안" },
-        { src: "../asset/projects/blackyak/page-06b-mockup-monitor.jpg", cap: "스트레치 모니터 목업" },
-        { src: "../asset/projects/blackyak/page-07-certificate.jpg", cap: "셰르파 인증서 디자인 시안" },
-        { src: "../asset/projects/blackyak/page-08-medal.jpg", cap: "3관왕 인증 메달 디자인 가이드" },
-        { src: "../asset/projects/blackyak/page-08b-mockup-goods.jpg", cap: "셰르파 인증서 / 3관왕 메달 목업" },
-        { src: "../asset/projects/blackyak/page-09-guide.jpg", cap: "제작 가이드 종합" }
-      ] },
     { year: "2026", client: "IJM Korea / 계원예대 캡스톤디자인", title: "탑승 전, 꼭 확인해주세요", tag: "공익 캠페인 영상 / 팀 디렉팅", color: "#1f3b57",
       image: "../asset/projects/ijm/thumb-28s.jpg", video: "../asset/projects/ijm/boarding.mp4", previewStart: 28, previewClip: "../asset/projects/ijm/preview.mp4",
       role: "PM / 작가 / 디렉터 / 에디터",
@@ -140,6 +103,32 @@ window.SITE = {
         { src: "../asset/projects/ijm/kuma-11.jpg", cap: "EXHIBITION 02 〈우리가 만드는 정의: [ ]을 위한 디자인〉 / 2026.07.31 – 08.04 / 계원예술대학교 KUMA" },
         { src: "../asset/projects/ijm/kuma-10.jpg", cap: "KUMA 전시 부스" }
       ] },
+    { year: "2026.09", client: "블랙야크 BAC / 코멘토 직무부트캠프", title: "블랙야크 VIP 고객초청행사 BX 설계", tag: "BX 설계 / 브랜드 디자인", color: "#1b2a3a",
+      image: "../asset/projects/blackyak/page-03-concept.jpg", layout: "square",
+      previewImages: ["../asset/projects/blackyak/page-03-concept.jpg", "../asset/projects/blackyak/page-04-banner.jpg", "../asset/projects/blackyak/page-05-invitation.jpg", "../asset/projects/blackyak/page-05b-mockup-print.jpg"],
+      role: "전체 개인 제작",
+      desc: [
+        "블랙야크 BAC의 명산100, 백두대간, 섬 산100을 모두 완주한 VIP 고객 20명(회당 5인, 4회차)을 위한 고객초청행사의 브랜드 경험을 설계한 프로젝트입니다.",
+        "영업팀 단독으로 진행했던 2020년 행사의 6대 불편(동선 혼잡, 담당자 식별 불가, 시연 대기, 편의 부재, 협의 공간 부재, 브랜드 이미지 괴리)을 출발점으로, 완주 고객을 한국 산의 안내자 ‘셰르파’로 예우하는 컨셉을 세웠습니다. 4주 동안 Discover–Define–Develop–Deliver 흐름에 따라 이해관계자, 고객접점 분석과 서비스 블루프린트를 거쳐, 배너, 초청장, 86인치 스트레치 모니터, 셰르파 인증서, 3관왕 메달 디자인과 제작 가이드, 진행 일정표와 유관부서 R&R까지 혼자 정리했습니다.",
+        "리서치와 기획은 Claude와 함께했고, 시안은 Illustrator로, 배경 사진과 목업은 Gemini(Nano Banana)로 만들었습니다. 하나의 행사를 리서치, 공간 동선, 인쇄물, 디지털 화면, 굿즈까지 여러 방향의 브랜드 경험으로 함께 풀어낸 작업입니다."
+      ],
+      tools2: ["Claude: 리서치 / 기획", "Illustrator: 디자인 시안", "Gemini Nano Banana: 배경 사진 / 목업"],
+      images: [],
+      slides: [
+        { src: "../asset/projects/blackyak/page-01-summary.jpg", cap: "고객초청행사 프로젝트 요약: 목적 / 컨셉 / 일정 / 목표 / 페르소나" },
+        { src: "../asset/projects/blackyak/page-10-schedule.jpg", cap: "진행 일정표" },
+        { src: "../asset/projects/blackyak/page-11-rnr.jpg", cap: "프로젝트 유관부서 R&R" },
+        { src: "../asset/projects/blackyak/page-03-concept.jpg", cap: "디자인 컨셉 및 톤앤매너" },
+        { src: "../asset/projects/blackyak/page-04-banner.jpg", cap: "배너 디자인 시안 / 제작 스펙" },
+        { src: "../asset/projects/blackyak/page-05-invitation.jpg", cap: "초청장 디자인 시안 / 제작 스펙" },
+        { src: "../asset/projects/blackyak/page-05b-mockup-print.jpg", cap: "배너 / 초청장 목업" },
+        { src: "../asset/projects/blackyak/page-06-monitor.jpg", cap: "86인치 스트레치 모니터 디자인 시안" },
+        { src: "../asset/projects/blackyak/page-06b-mockup-monitor.jpg", cap: "스트레치 모니터 목업" },
+        { src: "../asset/projects/blackyak/page-07-certificate.jpg", cap: "셰르파 인증서 디자인 시안" },
+        { src: "../asset/projects/blackyak/page-08-medal.jpg", cap: "3관왕 인증 메달 디자인 가이드" },
+        { src: "../asset/projects/blackyak/page-08b-mockup-goods.jpg", cap: "셰르파 인증서 / 3관왕 메달 목업" },
+        { src: "../asset/projects/blackyak/page-09-guide.jpg", cap: "제작 가이드 종합" }
+      ] },
     { year: "2026", client: "개인 프로젝트", title: "Action Board", tag: "AI 워크플로우 / 서비스 기획", color: "#6b5fb5",
       image: "../asset/projects/actionboard/universe.jpg",
       previewImages: ["../asset/projects/actionboard/universe.jpg", "../asset/projects/actionboard/board.jpg", "../asset/projects/actionboard/panel.jpg", "../asset/projects/actionboard/today.jpg"],
@@ -162,6 +151,17 @@ window.SITE = {
         { src: "../asset/projects/actionboard/today.jpg", cap: "05 오늘: 오늘 해 볼 단계 하나와 5분 타이머" },
         { src: "../asset/projects/actionboard/plan-idea.jpg", cap: "From saved, to tried.: 바라보는 비전보드에서, 행동하는 액션보드로" }
       ] },
+    { year: "2026", client: "G5 대학연합 / 고용노동부 안양지청", title: "속보입니다", tag: "AI 숏폼 / 공공 캠페인", color: "#2b3f7a", ai: true,
+      image: "../asset/projects/g5/thumb-1s.jpg", thumbRatio: "9/16", vertical: true, video: "../asset/projects/g5/sokbo.mp4", previewStart: 1, previewClip: "../asset/projects/g5/preview.mp4",
+      role: "전체 개인 제작",
+      desc: [
+        "취업 준비로 통장 잔고가 바닥난 청년의 이야기를 뉴스 속보 형식으로 풀어, 국민취업지원제도와 고용복지+센터를 알리는 30초 세로 숏폼입니다.",
+        "정책 언어를 청년의 언어로 바꾸는 것을 목표로, 앵커가 구직촉진수당(월 50만 원 × 최대 6개월, 최대 300만 원)과 지원 대상을 짚어 준 뒤 고용복지+센터 방문으로 자연스럽게 이어지도록 구성했습니다.",
+        "기획부터 편집까지 혼자 맡아, Claude로 기획과 프롬프트를 설계하고 ChatGPT로 캐릭터 시트와 장면 이미지를 만든 뒤, Higgsfield로 영상을 생성했습니다. 뉴스 배경음악은 Suno로 직접 만들었고, Premiere Pro로 편집했습니다. G5 대학연합 고용노동부 안양지청장상 공모전에서 우수상을 받았습니다."
+      ],
+      tools: ["Claude: 기획 / 프롬프트", "ChatGPT: 캐릭터 시트 / 이미지", "Higgsfield: 영상 생성", "Suno: 뉴스 배경음악", "Premiere Pro: 편집"],
+      links: [{ label: "Instagram 원본 영상", href: "https://www.instagram.com/reel/DaZq-oui8_Q/" }],
+      images: [] },
     { year: "2026.12", client: "비공식 콘셉트 광고", title: "ZARA 체리스테인 15초 광고", tag: "AI 숏폼 / 제품 광고", color: "#5e1a26", ai: true,
       image: "../asset/projects/zara/thumb-end.jpg", thumbRatio: "9/16", vertical: true, video: "../asset/projects/zara/zara.mp4", previewStart: 1, previewClip: "../asset/projects/zara/preview.mp4",
       role: "전체 개인 제작",
@@ -171,6 +171,7 @@ window.SITE = {
         "시점이 90도 바뀌는 장면에서 병이 굴러버리는 문제는 \u201c카메라가 병과 함께 움직이고 병은 화면에 고정\u201d이라는 프롬프트로 해결했습니다."
       ],
       tools: ["Claude: 기획 / 프롬프트", "이미지 생성: 기준 스틸", "Veo / Flow: 영상 생성", "Premiere Pro: 편집", "Remotion: 로고 모션", "코드 합성: 음악"],
-      images: [] },
+      images: [] }
+
   ]
 };
