@@ -84,7 +84,7 @@ window.SITE = {
         "IJM 주관 최종 PT에서 8개 작품 중 우수상을 받았고, 〈UNVEIL: 드러난 위협〉과 계원예술대학교 KUMA 전시에서 상영되었습니다."
       ],
       toolsLabel: "My Role",
-      tools: ["6인 팀 ‘비상구’ PM", "기획 / 작가 (with Claude)", "스토리보드 (Gemini 나노바나나 2)", "디렉터 / 컷 편집 (Premiere Pro)", "전시 포스터 / 리플렛 디자인"],
+      tools: ["6인 팀 ‘비상구’ PM", "기획 / 작가 (Claude Sonnet 4.6)", "스토리보드 (Gemini Nano Banana 2)", "디렉터 / 컷 편집 (Premiere Pro)", "전시 포스터, 리플렛 디자인"],
       links: [{ label: "IJM Korea 보도자료", href: "https://www.ijm.or.kr/news/?bmode=view&idx=172847247&t=board" }],
       images: [],
       slides: [
@@ -111,7 +111,7 @@ window.SITE = {
         "영업팀 단독으로 진행했던 2020년 행사의 6대 불편(동선 혼잡, 담당자 식별 불가, 시연 대기, 편의 부재, 협의 공간 부재, 브랜드 이미지 괴리)을 출발점으로, 완주 고객을 한국 산의 안내자 ‘셰르파’로 예우하는 컨셉을 세웠습니다. 4주 동안 Discover–Define–Develop–Deliver 흐름에 따라 이해관계자, 고객접점 분석과 서비스 블루프린트를 거쳐, 배너, 초청장, 86인치 스트레치 모니터, 셰르파 인증서, 3관왕 메달 디자인과 제작 가이드, 진행 일정표와 유관부서 R&R까지 혼자 정리했습니다.",
         "리서치와 기획은 Claude와 함께했고, 시안은 Illustrator로, 배경 사진과 목업은 Gemini(Nano Banana)로 만들었습니다. 하나의 행사를 리서치, 공간 동선, 인쇄물, 디지털 화면, 굿즈까지 여러 방향의 브랜드 경험으로 함께 풀어낸 작업입니다."
       ],
-      tools2: ["Claude: 리서치 / 기획", "Illustrator: 디자인 시안", "Gemini 나노바나나 2.5: 배경 사진 / 목업"],
+      tools2: ["Claude Sonnet 4.6 : 리서치&기획", "Illustrator : 디자인 시안 제작", "Gemini Nano Banana 2 : 배경 사진, 목업사진"],
       images: [],
       slides: [
         { src: "../asset/projects/blackyak/page-01-summary.jpg", cap: "고객초청행사 프로젝트 요약: 목적 / 컨셉 / 일정 / 목표 / 페르소나" },
@@ -131,13 +131,13 @@ window.SITE = {
     { year: "2026", client: "개인 프로젝트", title: "Action Board", tag: "AI 워크플로우 / 서비스 기획", color: "#6b5fb5",
       image: "../asset/projects/actionboard/universe.jpg",
       previewImages: ["../asset/projects/actionboard/universe.jpg", "../asset/projects/actionboard/board.jpg", "../asset/projects/actionboard/panel.jpg", "../asset/projects/actionboard/today.jpg"],
-      role: "개발 1인 (with Claude Code Opus 5.5)",
+      role: "전체 개인 제작 (with Claude Code)",
       desc: [
         "바라보기만 하던 비전보드를, 직접 행동하게 만드는 액션보드로 바꿨습니다. 인스타그램과 유튜브에 저장만 하고 다시 보지 않던 영상을 링크 하나로 정리하고, 실천 계획까지 세워 줍니다.",
         "Claude가 인스타 영상을 직접 볼 수 없다는 한계를, 맥에서 영상을 받아 장면 캡처와 자막으로 바꿔 넘기는 구조로 풀었습니다. 링크를 넣으면 요약, 참고 포인트, 가볍게 해 보는 A안과 제대로 해 보는 B안이 담긴 카드가 보드에 생깁니다.",
         "경쟁 서비스 분석부터 디자인, 개발까지 혼자 맡았고, 코드는 Claude Code와 대화하며 만들었습니다. 추가 비용 없이 Claude 요금제 안에서 돌아갑니다."
       ],
-      tools2: ["Claude Code: 기획 / 디자인 구현 / 개발", "Claude: 영상 분석 / 카드 작성", "yt-dlp / ffmpeg: 영상 받기 / 장면 캡처", "Whisper: 음성을 글자로"],
+      tools2: ["Claude Code Opus 5.5 : 기획, 디자인 구현, 개발", "프로그램 내 Claude : 영상 분석, 카드 작성", "yt-dlp / ffmpeg : 영상 받기, 장면 캡처", "Whisper : 음성을 글자로"],
       images: [],
       slides: [
         { src: "../asset/projects/actionboard/plan-problem.jpg", cap: "문제 정의: 저장은 쉬운데, 해보는 건 어렵습니다" },
@@ -158,7 +158,7 @@ window.SITE = {
         "정책 언어를 청년의 언어로 바꾸는 것을 목표로, 앵커가 구직촉진수당(월 60만 원 × 최대 6개월, 최대 360만 원)과 지원 대상을 짚어 준 뒤 고용복지+센터 방문으로 자연스럽게 이어지도록 구성했습니다.",
         "기획부터 편집까지 혼자 맡아, Claude로 기획과 프롬프트를 설계하고 ChatGPT로 캐릭터 시트와 장면 이미지를 만든 뒤, Higgsfield로 영상을 생성했습니다. 뉴스 배경음악은 Suno로 직접 만들었고, Premiere Pro로 편집했습니다. G5 대학연합 고용노동부 안양지청장상 공모전에서 우수상을 받았습니다."
       ],
-      tools: ["Claude: 기획 / 프롬프트", "ChatGPT: 캐릭터 시트 / 이미지", "Higgsfield: 영상 생성", "Suno: 뉴스 배경음악", "Premiere Pro: 편집"],
+      tools: ["Claude Sonnet 4.6 : 기획, 프롬프트", "GPT Image 2.0 : 캐릭터 시트, 이미지", "Higgsfield Kling 3.0 Omni : 영상 생성", "Suno : 뉴스 배경음악", "Premiere Pro : 편집"],
       links: [{ label: "YouTube Shorts", href: "https://youtube.com/shorts/neAgSMEGV-w" }, { label: "Instagram Reels", href: "https://www.instagram.com/reel/DcuiFJ0ugQS/" }],
       images: [] },
     { year: "2026.12", client: "비공식 콘셉트 광고", title: "ZARA 체리스테인 15초 광고", tag: "AI 숏폼 / 제품 광고", color: "#5e1a26", ai: true,
@@ -169,7 +169,7 @@ window.SITE = {
         "기준 스틸을 먼저 확정해 모든 컷의 시작 프레임으로 쓰고, 스틸에서 영상으로 컷 10개를 생성한 뒤 Premiere Pro로 속도와 흐름을 다듬었습니다. 로고 모션은 Remotion으로, 135BPM 하드테크노 음악은 코드로 직접 합성했습니다.",
         "시점이 90도 바뀌는 장면에서 병이 굴러버리는 문제는 \u201c카메라가 병과 함께 움직이고 병은 화면에 고정\u201d이라는 프롬프트로 해결했습니다."
       ],
-      tools: ["Claude: 기획 / 프롬프트", "이미지 생성: 기준 스틸", "Veo / Flow: 영상 생성", "Premiere Pro: 편집", "Remotion: 로고 모션", "코드 합성: 음악"],
+      tools: ["Claude Opus 5.5 : 기획, 프롬프트", "Gemini Nano Banana 2 : 기준스틸생성", "Flow Veo 3.1 : 영상 생성", "Claude MCP & Premiere Pro : 편집", "Claude Remotion : 로고 모션", "Claude Code : 코드음악 합성"],
       images: [] }
 
   ]
