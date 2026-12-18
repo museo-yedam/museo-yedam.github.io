@@ -52,7 +52,7 @@ window.SITE = {
         { year: "2026.09", text: "AI Fundamentals", file: "../asset/certificates/google-ai-fundamentals.pdf" }
       ] },
     { year: "2026.11", text: "Canva Essentials", detail: "Canva Design School", file: "../asset/certificates/canva-essentials.pdf" },
-    { year: "2026.08 – 2026.09", text: "디자인 직무부트캠프", detail: "(주)코멘토 / 현직 대기업 브랜드 경험 디자이너와 함께 ‘브랜드 디자인’ 실무 경험하기", file: "../asset/certificates/comento-design-bootcamp.pdf" }
+    { year: "2026.08 – 2026.09", text: "브랜드 디자인", detail: "(주)코멘토 / 현직 대기업 브랜드 경험 디자이너와 함께 ‘브랜드 디자인’ 실무 경험하기", file: "../asset/certificates/comento-design-bootcamp.pdf" }
   ],
   clients: [],   // 생기면 이름을 넣으세요. 비어 있으면 홈에서 안 보임
   // (예비용) 3D 가 안 되는 기기에서 대신 띄울 2D 오브제. 배경이 투명한 PNG 경로.
