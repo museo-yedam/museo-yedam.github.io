@@ -111,7 +111,7 @@ window.SITE = {
         "영업팀 단독으로 진행했던 2020년 행사의 6대 불편(동선 혼잡, 담당자 식별 불가, 시연 대기, 편의 부재, 협의 공간 부재, 브랜드 이미지 괴리)을 출발점으로, 완주 고객을 한국 산의 안내자 ‘셰르파’로 예우하는 컨셉을 세웠습니다. 4주 동안 Discover–Define–Develop–Deliver 흐름에 따라 이해관계자, 고객접점 분석과 서비스 블루프린트를 거쳐, 배너, 초청장, 86인치 스트레치 모니터, 셰르파 인증서, 3관왕 메달 디자인과 제작 가이드, 진행 일정표와 유관부서 R&R까지 혼자 정리했습니다.",
         "리서치와 기획은 Claude와 함께했고, 시안은 Illustrator로, 배경 사진과 목업은 Gemini(Nano Banana)로 만들었습니다. 하나의 행사를 리서치, 공간 동선, 인쇄물, 디지털 화면, 굿즈까지 여러 방향의 브랜드 경험으로 함께 풀어낸 작업입니다."
       ],
-      tools2: ["Claude: 리서치 / 기획", "Illustrator: 디자인 시안", "Gemini Nano Banana: 배경 사진 / 목업"],
+      tools2: ["Claude: 리서치 / 기획", "Illustrator: 디자인 시안", "Gemini 나노바나나 2.5: 배경 사진 / 목업"],
       images: [],
       slides: [
         { src: "../asset/projects/blackyak/page-01-summary.jpg", cap: "고객초청행사 프로젝트 요약: 목적 / 컨셉 / 일정 / 목표 / 페르소나" },
@@ -131,7 +131,7 @@ window.SITE = {
     { year: "2026", client: "개인 프로젝트", title: "Action Board", tag: "AI 워크플로우 / 서비스 기획", color: "#6b5fb5",
       image: "../asset/projects/actionboard/universe.jpg",
       previewImages: ["../asset/projects/actionboard/universe.jpg", "../asset/projects/actionboard/board.jpg", "../asset/projects/actionboard/panel.jpg", "../asset/projects/actionboard/today.jpg"],
-      role: "기획 / 리서치 / 디자인 / 개발 1인 (with Claude)",
+      role: "개발 1인 (with Claude Code Opus 5.5)",
       desc: [
         "바라보기만 하던 비전보드를, 직접 행동하게 만드는 액션보드로 바꿨습니다. 인스타그램과 유튜브에 저장만 하고 다시 보지 않던 영상을 링크 하나로 정리하고, 실천 계획까지 세워 줍니다.",
         "Claude가 인스타 영상을 직접 볼 수 없다는 한계를, 맥에서 영상을 받아 장면 캡처와 자막으로 바꿔 넘기는 구조로 풀었습니다. 링크를 넣으면 요약, 참고 포인트, 가볍게 해 보는 A안과 제대로 해 보는 B안이 담긴 카드가 보드에 생깁니다.",
