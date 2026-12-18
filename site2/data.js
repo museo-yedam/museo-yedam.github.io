@@ -33,7 +33,7 @@ window.SITE = {
     { year: "2026", text: "G5 대학연합 고용노동부 안양지청장상 공모전 우수상",
       links: [
         { label: "기사", href: "https://www.kaywon.ac.kr/CmsHome/news_02.aspx?c=교내소식&T=C&c1=1&sn=24171&page=1" },
-        { label: "영상", href: "https://youtu.be/neAgSMEGV-w" }
+        { label: "영상", href: "https://youtube.com/shorts/neAgSMEGV-w" }
       ] },
     { year: "2026", text: "IJM Korea 산학연계 캡스톤디자인 우수상",
       links: [{ label: "보도자료", href: "https://www.ijm.or.kr/news/?bmode=view&idx=172847247&t=board" }] }
@@ -64,7 +64,6 @@ window.SITE = {
   // 예) { src: "../asset/camera.glb", size: 1.2 },
   models: [],
   links: [
-    { label: "Instagram @heavymetalmix", href: "https://www.instagram.com/heavymetalmix/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/yedam-kim-933a6b437/" }
   ],
   // 9:16 30초 안팎 숏폼은 썸네일과 previewStart 를 1초 장면으로 맞춤 (속보입니다 참고).
@@ -85,7 +84,7 @@ window.SITE = {
         "IJM 주관 최종 PT에서 8개 작품 중 우수상을 받았고, 〈UNVEIL: 드러난 위협〉과 계원예술대학교 KUMA 전시에서 상영되었습니다."
       ],
       toolsLabel: "My Role",
-      tools: ["6인 팀 ‘비상구’ PM", "기획 / 작가 (with Claude)", "스토리보드 (ChatGPT 이미지)", "디렉터 / 컷 편집 (Premiere Pro)", "전시 포스터 / 리플렛 디자인"],
+      tools: ["6인 팀 ‘비상구’ PM", "기획 / 작가 (with Claude)", "스토리보드 (Gemini 나노바나나 2)", "디렉터 / 컷 편집 (Premiere Pro)", "전시 포스터 / 리플렛 디자인"],
       links: [{ label: "IJM Korea 보도자료", href: "https://www.ijm.or.kr/news/?bmode=view&idx=172847247&t=board" }],
       images: [],
       slides: [
@@ -156,11 +155,11 @@ window.SITE = {
       role: "전체 개인 제작",
       desc: [
         "취업 준비로 통장 잔고가 바닥난 청년의 이야기를 뉴스 속보 형식으로 풀어, 국민취업지원제도와 고용복지+센터를 알리는 30초 세로 숏폼입니다.",
-        "정책 언어를 청년의 언어로 바꾸는 것을 목표로, 앵커가 구직촉진수당(월 50만 원 × 최대 6개월, 최대 300만 원)과 지원 대상을 짚어 준 뒤 고용복지+센터 방문으로 자연스럽게 이어지도록 구성했습니다.",
+        "정책 언어를 청년의 언어로 바꾸는 것을 목표로, 앵커가 구직촉진수당(월 60만 원 × 최대 6개월, 최대 360만 원)과 지원 대상을 짚어 준 뒤 고용복지+센터 방문으로 자연스럽게 이어지도록 구성했습니다.",
         "기획부터 편집까지 혼자 맡아, Claude로 기획과 프롬프트를 설계하고 ChatGPT로 캐릭터 시트와 장면 이미지를 만든 뒤, Higgsfield로 영상을 생성했습니다. 뉴스 배경음악은 Suno로 직접 만들었고, Premiere Pro로 편집했습니다. G5 대학연합 고용노동부 안양지청장상 공모전에서 우수상을 받았습니다."
       ],
       tools: ["Claude: 기획 / 프롬프트", "ChatGPT: 캐릭터 시트 / 이미지", "Higgsfield: 영상 생성", "Suno: 뉴스 배경음악", "Premiere Pro: 편집"],
-      links: [{ label: "Instagram 원본 영상", href: "https://www.instagram.com/reel/DaZq-oui8_Q/" }],
+      links: [{ label: "YouTube Shorts", href: "https://youtube.com/shorts/neAgSMEGV-w" }, { label: "Instagram Reels", href: "https://www.instagram.com/reel/DcuiFJ0ugQS/" }],
       images: [] },
     { year: "2026.12", client: "비공식 콘셉트 광고", title: "ZARA 체리스테인 15초 광고", tag: "AI 숏폼 / 제품 광고", color: "#5e1a26", ai: true,
       image: "../asset/projects/zara/thumb-end.jpg", thumbRatio: "9/16", vertical: true, video: "../asset/projects/zara/zara.mp4", previewStart: 1, previewClip: "../asset/projects/zara/preview.mp4",
