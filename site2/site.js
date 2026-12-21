@@ -372,7 +372,7 @@
       cur = i;
       if (i < 0) { hover.classList.remove("show"); return; }
       const box = frame.querySelector(`[data-k="${i}"]`);
-      box.hidden = false; hover.classList.toggle("is-v", isV(S.projects[i])); hover.classList.add("show");   // 세로 영상이면 카드도 세로로
+      box.hidden = false; hover.classList.toggle("is-v", isV(S.projects[i])); hover.classList.toggle("is-p", S.projects[i].thumbRatio === "4/5"); hover.classList.add("show");   // 세로 영상이면 카드도 세로로
       playPreview(box.querySelector(".preview-vid"), S.projects[i]);
     };
     const pick = () => {

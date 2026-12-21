@@ -151,7 +151,7 @@ window.SITE = {
         { src: "../asset/projects/actionboard/plan-idea.jpg", cap: "From saved, to tried.: 바라보는 비전보드에서, 행동하는 액션보드로" }
       ] },
     { year: "2026.10", client: "서초청년네트워크 SNS팀", title: "서초청년네트워크 SNS 카드뉴스", tag: "SNS 카드뉴스 / 콘텐츠 마케팅", color: "#2f6b4f",
-      image: "../asset/projects/seocho/edu-1.jpg", layout: "square",
+      image: "../asset/projects/seocho/edu-1.jpg", layout: "square", thumbRatio: "4/5",
       previewImages: ["../asset/projects/seocho/edu-1.jpg", "../asset/projects/seocho/fest-1.jpg", "../asset/projects/seocho/edu-2.jpg", "../asset/projects/seocho/fest-3.jpg"],
       role: "기획, 카피, 디자인 (개인 제작)",
       desc: [

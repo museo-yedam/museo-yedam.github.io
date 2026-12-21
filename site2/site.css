@@ -214,6 +214,8 @@ body.leaving main, body.leaving .contact { opacity: 0; filter: blur(10px); -webk
 .index-hover .frame { padding: 10px; transform: translate(24px, -50%) rotate(-2deg) scale(.92); opacity: 0; transition: opacity .3s, transform .5s var(--ease); }
 .index-hover.show .frame { opacity: 1; transform: translate(24px, -50%) rotate(-2deg); }
 .index-hover.is-v { width: 196px; }
+.index-hover.is-p { width: 250px; }
+.index-hover.is-p .m { aspect-ratio: 4 / 5; }
 .index-hover .m.v { width: 100%; margin: 0; }
 .index-hover.flip .frame { transform: translate(calc(-100% - 24px), -50%) rotate(2deg) scale(.92); }
 .index-hover.flip.show .frame { transform: translate(calc(-100% - 24px), -50%) rotate(2deg); }
