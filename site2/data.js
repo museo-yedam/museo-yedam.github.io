@@ -150,6 +150,32 @@ window.SITE = {
         { src: "../asset/projects/actionboard/today.jpg", cap: "05 오늘: 오늘 해 볼 단계 하나와 5분 타이머" },
         { src: "../asset/projects/actionboard/plan-idea.jpg", cap: "From saved, to tried.: 바라보는 비전보드에서, 행동하는 액션보드로" }
       ] },
+    { year: "2026.10", client: "서초청년네트워크 SNS팀", title: "서초청년네트워크 SNS 카드뉴스", tag: "SNS 카드뉴스 / 콘텐츠 마케팅", color: "#2f6b4f",
+      image: "../asset/projects/seocho/edu-1.jpg", layout: "square",
+      previewImages: ["../asset/projects/seocho/edu-1.jpg", "../asset/projects/seocho/fest-1.jpg", "../asset/projects/seocho/edu-2.jpg", "../asset/projects/seocho/fest-3.jpg"],
+      role: "기획, 카피, 디자인 (개인 제작)",
+      desc: [
+        "서초청년네트워크 SNS팀으로 활동하며 서초구 공식 청년 계정(@seocho.youth)에 올린 인스타그램 캐러셀 카드뉴스 2편입니다. 서초구에 살거나 활동하는 19~39세 청년이 타깃입니다.",
+        "UX/UI 디자이너 과정 교육생 모집 편은 ‘포트폴리오 : 없을게 / 학원비 : 비쌀게 / 서초구 : 무료로 해줄게’라는 말장난 훅으로 시작해 혜택, 커리큘럼, 교육 정보, 추천 대상, QR 신청까지 6장으로 이어지도록 구성했습니다.",
+        "2026 서초 AI 페스타 편은 ‘AI 몰라도 괜찮다’는 메시지로 진입 장벽을 낮추고, 체험존과 무대 프로그램, 오시는 길을 한 장씩 정리했습니다. 두 편 모두 Claude와 함께 기획하고 Figma로 디자인했습니다."
+      ],
+      tools2: ["Claude : 기획, 카피, Figma 디자인", "Figma : 캐러셀 카드 디자인"],
+      links: [{ label: "교육생 모집 카드뉴스", href: "https://www.instagram.com/p/DeYXYEjmgrq/" }, { label: "AI 페스타 카드뉴스", href: "https://www.instagram.com/p/Defpo9GExto/" }],
+      images: [],
+      slides: [
+        { src: "../asset/projects/seocho/edu-1.jpg", cap: "교육생 모집 1/6 표지: 포트폴리오 : 없을게 / 서초구 : 무료로 해줄게" },
+        { src: "../asset/projects/seocho/edu-2.jpg", cap: "교육생 모집 2/6 혜택: 수강료 0원, 실무 중심 수업" },
+        { src: "../asset/projects/seocho/edu-3.jpg", cap: "교육생 모집 3/6 커리큘럼: 배우는 건 실무, 남는 건 포트폴리오" },
+        { src: "../asset/projects/seocho/edu-4.jpg", cap: "교육생 모집 4/6 교육 한눈에 보기: 기간 / 시간 / 장소" },
+        { src: "../asset/projects/seocho/edu-5.jpg", cap: "교육생 모집 5/6 추천 대상: 이런 분을 찾고 있어요" },
+        { src: "../asset/projects/seocho/edu-6.jpg", cap: "교육생 모집 6/6 신청 안내: QR 코드와 마감일" },
+        { src: "../asset/projects/seocho/fest-1.jpg", cap: "AI 페스타 1/6 표지: 2026 서초 AI 페스타" },
+        { src: "../asset/projects/seocho/fest-2.jpg", cap: "AI 페스타 2/6 AI 몰라도 괜찮다고요?" },
+        { src: "../asset/projects/seocho/fest-3.jpg", cap: "AI 페스타 3/6 눈으로 보고, 손으로 체험!" },
+        { src: "../asset/projects/seocho/fest-4.jpg", cap: "AI 페스타 4/6 6개 존 한눈에 보기" },
+        { src: "../asset/projects/seocho/fest-5.jpg", cap: "AI 페스타 5/6 무대 프로그램 타임테이블" },
+        { src: "../asset/projects/seocho/fest-6.jpg", cap: "AI 페스타 6/6 오시는 길과 문의" }
+      ] },
     { year: "2026", client: "G5 대학연합 / 고용노동부 안양지청", title: "속보입니다", tag: "AI 숏폼 / 공공 캠페인", color: "#2b3f7a", ai: true,
       image: "../asset/projects/g5/thumb-1s.jpg", thumbRatio: "9/16", vertical: true, video: "../asset/projects/g5/sokbo.mp4", previewStart: 1, previewClip: "../asset/projects/g5/preview.mp4",
       role: "전체 개인 제작",
